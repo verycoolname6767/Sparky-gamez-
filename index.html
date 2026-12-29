@@ -1,0 +1,83 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Фиалка Аркейд</title>
+<meta name="claude:search" content="sprkz gamez: каталог классических Flash- и .io-игр с поиском и избранным в фиолетовом стиле Material You. Есть три собственные мини-игры, которые запускаются прямо на странице.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fdf7ff;--s:#f1e9fb;--s2:#e8ddf7;--p:#6b3fd4;--on:#fff;--c:#e9dcff;--t:#1d1a24;--m:#635b70;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141118;--s:#211c29;--s2:#2d2638;--p:#cfbcff;--on:#37187a;--c:#4f3692;--t:#e8e0ee;--m:#b4aac0}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141118;--s:#211c29;--s2:#2d2638;--p:#cfbcff;--on:#37187a;--c:#4f3692;--t:#e8e0ee;--m:#b4aac0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.45 Onest,system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:16px}h1,h2{font-family:Unbounded,system-ui,sans-serif;line-height:1.15}
+header{background:var(--c);border-radius:36px;padding:32px 24px}h1{font-size:clamp(28px,7vw,54px);margin:0 0 8px}
+button,input,.card a{font:inherit;border:0;border-radius:99px;transition:.2s}
+button{background:var(--s2);color:var(--t);padding:10px 18px;cursor:pointer}button:active{transform:scale(.95)}
+button.on,.main{background:var(--p);color:var(--on)}:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+input{width:100%;padding:16px 22px;background:var(--s);color:var(--t);margin:16px 0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--s);border-radius:28px;padding:14px;display:flex;flex-direction:column;gap:8px;transition:.2s}.card:hover{background:var(--s2);border-radius:18px}
+.art{aspect-ratio:8/5;border-radius:20px;overflow:hidden;font-family:Unbounded,sans-serif}.art svg{display:block;width:100%;height:100%}
+.card b{overflow-wrap:anywhere}.card small{color:var(--m)}
+.act{display:flex;gap:6px;margin-top:auto}.card a{flex:1;text-align:center;text-decoration:none;background:var(--p);color:var(--on);padding:9px}.act button{padding:8px 13px}
+dialog{border:0;border-radius:32px;background:var(--s);color:var(--t);width:min(94vw,440px);padding:16px;text-align:center}dialog::backdrop{background:#0009}
+canvas{width:100%;border-radius:20px;background:#1c1530;touch-action:none}
+footer{color:var(--m);padding:28px 4px;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-radius:28px;padding:16px 20px}header h1{margin:0;font-size:28px}header p{display:none}
+#tabs{flex-wrap:nowrap;overflow-x:auto;padding:4px}#tabs button{flex:none}
+#grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.card{padding:6px;border-radius:20px;gap:4px}.art{aspect-ratio:1;border-radius:16px}.card b{font-size:13px;text-align:center}.card small{display:none}.act{gap:4px}.card a,.act .play{flex:1;padding:6px;font-size:13px}.act .f{padding:6px 10px;font-size:13px}
+</style></head><body><main>
+<header><h1>sprkz gamez</h1><p><span id="n"></span> игр: старые .io, легенды Flash и свои мини-игры.</p>
+<div class="row"><button class="main" id="rnd">Случайная игра</button><button id="th">Сменить тему</button></div></header>
+<input id="q" type="search" placeholder="Найти игру" aria-label="Найти игру">
+<nav class="row" id="tabs" aria-label="Категории"></nav><h2 id="head"></h2><div id="grid"></div><p id="empty" hidden>Ничего не нашлось. Попробуйте другое название или вкладку «Все».</p><p><button id="more">Показать ещё</button></p>
+<footer>.io-игры открываются на своих сайтах; некоторые могли переехать или закрыться. Flash-игры открывают поиск в Internet Archive, где многие запускаются через эмулятор Ruffle, но не все там есть. Права на игры принадлежат их авторам.</footer></main>
+<dialog id="dlg"><h2 id="gt"></h2><p id="gs"></p><canvas id="cv" width="400" height="400"></canvas><p><button id="close">Закрыть игру</button></p></dialog>
+<script>
+const io="Agar.io=agar.io;Slither.io=slither.io;Diep.io=diep.io;Wings.io=wings.io;Splix.io=splix.io;Paper.io=paper-io.com;Hole.io=hole-io.com;Mope.io=mope.io;Zombs.io=zombs.io;MooMoo.io=moomoo.io;Starve.io=starve.io;Limax.io=limax.io;Narwhale.io=narwhale.io;Brutal.io=brutal.io;Deeeep.io=deeeep.io;Bonk.io=bonk.io;Skribbl.io=skribbl.io;Gartic.io=gartic.io;Krunker.io=krunker.io;Shell Shockers=shellshock.io;YoHoHo.io=yohoho.io;Ev.io=ev.io;Smash Karts=smashkarts.io;Voxiom.io=voxiom.io;Taming.io=taming.io;Lordz.io=lordz.io;Defly.io=defly.io;Digdig.io=digdig.io;Gats.io=gats.io;Florr.io=florr.io;Arras.io=arras.io;ZombsRoyale.io=zombsroyale.io;BuildRoyale.io=buildroyale.io;TETR.IO=tetr.io;Snake.io=snake.io;EvoWars.io=evowars.io;Stabfish.io=stabfish.io;War Brokers=warbrokers.io;Superhex.io=superhex.io;Little Big Snake=littlebigsnake.com";
+const fl="Bloons;Bloons Tower Defense;Bloons Tower Defense 2;Bloons Tower Defense 3;Bloons Tower Defense 4;Fancy Pants Adventure;Fancy Pants Adventure World 2;Super Mario 63;Fireboy and Watergirl;Fireboy and Watergirl 2;Fireboy and Watergirl 3;Happy Wheels;Line Rider;The World's Hardest Game;The World's Hardest Game 2;Age of War;Age of War 2;Stick War;Raft Wars;Raft Wars 2;Red Ball;Red Ball 2;Red Ball 3;Red Ball 4;Vex;Vex 2;Vex 3;Duck Life;Duck Life 2;Duck Life 3;Duck Life 4;Learn to Fly;Learn to Fly 2;Learn to Fly 3;Kingdom Rush;Kingdom Rush Frontiers;Gemcraft;Gemcraft Chapter Zero;Gemcraft Labyrinth;Desktop Tower Defense;Cursor Thief;Papa's Pizzeria;Papa's Burgeria;Papa's Freezeria;Papa's Pancakeria;Papa's Wingeria;Papa's Hot Doggeria;Papa's Cupcakeria;Papa's Taco Mia;Papa's Donuteria;Papa's Pastaria;Papa Louie;Papa Louie 2;Bubble Trouble;Bubble Struggle 2;Boxhead 2Play;Boxhead The Zombie Wars;Madness Combat;Madness Interactive;Alien Hominid;Castle Crashing the Beard;Dad n Me;Pico's School;Interactive Buddy;Electric Man 2;Sift Heads;Sift Heads 2;Stick RPG;Stick RPG 2;Territory War;Sports Heads Football;Sports Heads Basketball;Basketball Legends;Big Head Football;Swords and Souls;Swords and Sandals;Swords and Sandals 2;Epic Battle Fantasy;Epic Battle Fantasy 2;Epic Battle Fantasy 3;Sonny;Sonny 2;Mardek;Monsters' Den;Infectonator;Infectonator 2;The Last Stand;The Last Stand 2;The Last Stand Union City;SAS Zombie Assault;SAS Zombie Assault 2;Thing Thing;Thing Thing 2;Thing Thing 3;Strike Force Heroes;Strike Force Heroes 2;Plazma Burst;Plazma Burst 2;Raze;Raze 2;Intrusion;Earn to Die;Earn to Die 2012;Road of the Dead;Road of the Dead 2;Burrito Bison;Burrito Bison Revenge;Toss the Turtle;Kitten Cannon;Hedgehog Launch;Shopping Cart Hero;Shopping Cart Hero 2;Crush the Castle;Crush the Castle 2;Siege Hero;Cut the Rope;Civiballs;Snail Bob;Snail Bob 2;Wheely;Wheely 2;Adam and Eve;Submachine;Submachine 2;The Room Tribute;Crimson Room;Viridian Room;Grow Cube;Grow Island;Samorost;Machinarium Demo;The Impossible Quiz;The Impossible Quiz 2;The Idiot Test;Don't Shit Your Pants;QWOP;GIRP;N Game;Meat Boy;Canabalt;The Company of Myself;Time Fcuk;Coil;Shift;Shift 2;Tealy and Orangey;This Is the Only Level;You Have to Burn the Rope;Portal The Flash Version;Super Smash Flash;Super Smash Flash 2;Sonic RPG;Club Penguin;Neopets Meerca Chase;Yeti Sports;Pingu Throw;Defend Your Castle;Stick Cricket;Penalty Shootout;Curveball;Zuma;Bejeweled;Peggle;Feeding Frenzy;Fishy;Motherload;Miami Shark;Effing Worms;Bike Mania;Moto X3M;Uphill Rush;Parking Mania;Sugar Sugar;Bloxorz;Factory Balls;Fantastic Contraption;Bubble Tanks;Bubble Tanks 2;Tanki;Endless War;Clicker Heroes;Cookie Clicker Classic";
+const own=[["Орбы","Ведите шар пальцем: ешьте меньших, избегайте больших","orb"],["Звездолов","Ловите падающие звёзды","star"],["Тап-вспышка","Нажимайте на кружки, пока не исчезли","tap"]];
+const G=[...own.map(a=>({t:a[0],d:a[1],k:a[2],c:"own"})),...io.split(";").map(x=>{const[t,u]=x.split("=");return{t,u:"https://"+u,c:"io"}}),...fl.split(";").map(t=>({t,u:"https://archive.org/search?query="+encodeURIComponent(t+" flash"),c:"flash"}))];
+const $=i=>document.getElementById(i),names={all:"Все игры",pop:"Популярные",io:".io",race:"Гонки",shoot:"Стрелялки",two:"На двоих",logic:"Головоломки",tower:"Защита башен",cook:"Кухня Papa’s",flash:"Flash",own:"Мини-игры",fav:"Избранное"};
+const tags={pop:/^(Agar|Slither|Diep|Paper|Skribbl|Bonk|Fireboy|Happy Wheels|Bloons Tower Defense$|Red Ball$|Vex$|Age of War$|Moto X3M|Super Mario 63)/,race:/Smash Karts|Bike|Moto|Uphill|Parking|Earn to Die|Road of the Dead|Line Rider/,shoot:/Krunker|Shell|Ev\.io|Voxiom|War Brokers|Gats|Surviv|Royale|Boxhead|SAS|Strike Force|Plazma|Raze|Intrusion|Thing Thing|Sift|Last Stand/,two:/Fireboy|2Play|Raft Wars|Basketball|Football|Bubble Trouble|Bubble Struggle|Smash Flash|Territory/,logic:/Quiz|Idiot|Cut the Rope|Snail Bob|Bloxorz|Factory|Room|Submachine|Grow|Sugar|Samorost|Civiballs|Wheely|Adam/,tower:/Tower Defense|Kingdom Rush|Gemcraft|Cursor Thief|Defend Your/,cook:/Papa/};
+const has=(g,k)=>k=="all"||g.c==k||(k=="fav"?fav.includes(g.t):!!tags[k]?.test(g.t));
+let cat="all",lim=48,fav=[];try{fav=JSON.parse(localStorage.getItem("fav"))||[]}catch(e){}
+$("n").textContent=G.length;
+function cover(t){let n=7;for(const c of t)n=(n*31+c.charCodeAt(0))>>>0;const r=m=>(n=(n*48271+11)%2147483647)%m,h=r(360);
+let s=`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="hsl(${h} 55% 30%)"/>`;
+for(let i=0;i<6;i++){const f=`fill="hsl(${h+r(110)} 75% ${50+r(30)}%)"`,x=r(160),y=r(100),z=9+r(26),k=r(3);
+s+=k==0?`<circle cx="${x}" cy="${y}" r="${z/1.5}" ${f}/>`:k==1?`<rect x="${x}" y="${y}" width="${z}" height="${z}" rx="6" transform="rotate(${r(90)} ${x} ${y})" ${f}/>`:`<path d="M${x} ${y-z}l${z} ${z*1.7}h-${z*2}z" ${f}/>`}
+return s+`<text x="80" y="66" text-anchor="middle" font-size="46" font-weight="800" fill="#fff" stroke="#0006" stroke-width="6" paint-order="stroke">${t[0]}</text></svg>`}
+function draw(){const q=$("q").value.trim().toLowerCase(),L=G.filter(g=>has(g,cat)&&g.t.toLowerCase().includes(q));
+$("grid").replaceChildren(...L.slice(0,lim).map(g=>{const e=document.createElement("div"),h=250+[...g.t].reduce((s,c)=>s+c.charCodeAt(0),0)%80;e.className="card";
+e.innerHTML=`<div class="art">${cover(g.t)}</div><b></b><small>${names[g.c]}</small><div class="act">${g.u?'<a target="_blank" rel="noopener">Играть</a>':'<button class="main play">Играть</button>'}<button class="f${fav.includes(g.t)?" on":""}" aria-label="В избранное">♥</button></div>`;
+e.querySelector("b").textContent=g.t;const a=e.querySelector("a");if(a)a.href=g.u;else e.querySelector(".play").onclick=()=>play(g);
+e.querySelector(".f").onclick=()=>{fav=fav.includes(g.t)?fav.filter(x=>x!=g.t):[...fav,g.t];try{localStorage.setItem("fav",JSON.stringify(fav))}catch(e){}draw()};return e}));
+$("head").textContent=names[cat];$("more").hidden=L.length<=lim;$("empty").hidden=L.length>0;
+[...$("tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.k==cat))}
+for(const k in names){const b=document.createElement("button");b.textContent=names[k];b.dataset.k=k;b.onclick=()=>{cat=k;lim=48;draw()};$("tabs").append(b)}
+$("q").oninput=()=>{lim=48;draw()};$("more").onclick=()=>{lim+=48;draw()};
+$("th").onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+$("rnd").onclick=()=>{const g=G[Math.random()*G.length|0];cat="all";$("q").value=g.t;draw()};
+const cv=$("cv"),x=cv.getContext("2d");let raf,mx=200,my=200,tap;
+const R=(a=400)=>Math.random()*a,dot=(o,c)=>{x.fillStyle=c;x.beginPath();x.arc(o.x,o.y,o.r,0,7);x.fill()};
+function pos(e){const b=cv.getBoundingClientRect();mx=(e.clientX-b.left)*400/b.width;my=(e.clientY-b.top)*400/b.height}
+cv.onpointermove=pos;cv.onpointerdown=e=>{pos(e);tap={x:mx,y:my}};
+function play(g){$("gt").textContent=g.t;$("gs").textContent=g.d;$("dlg").showModal();cancelAnimationFrame(raf);mx=my=200;tap=null;
+let score=0,over=false,me={x:200,y:200,r:12},time=1800,o=[];
+const mk=()=>g.k=="orb"?{x:Math.random()<.5?0:400,y:R(),r:4+R(me.r+6),a:R(1.4)-.7,b:R(1.4)-.7}:g.k=="star"?{x:20+R(360),y:-R(400),r:10}:{x:30+R(340),y:30+R(340),r:28};
+for(let i=0;i<(g.k=="orb"?14:g.k=="star"?6:3);i++)o.push(mk());
+(function f(){x.clearRect(0,0,400,400);
+if(g.k!="tap"){me.x+=(mx-me.x)*.08;me.y=g.k=="star"?370:me.y+(my-me.y)*.08}
+o.forEach((p,i)=>{if(g.k=="orb"){p.x=(p.x+p.a+400)%400;p.y=(p.y+p.b+400)%400}if(g.k=="star")p.y+=2+score/15;if(g.k=="tap")p.r-=.12+score/400;
+const near=Math.hypot(p.x-me.x,p.y-me.y)<p.r+me.r;
+if(!over&&g.k=="orb"&&near){if(p.r<me.r){score++;me.r+=.7;o[i]=mk()}else if(Math.hypot(p.x-me.x,p.y-me.y)<me.r)over=true}
+if(!over&&g.k=="star"){if(near){score++;o[i]=mk()}else if(p.y>410)over=true}
+if(!over&&g.k=="tap"){if(tap&&Math.hypot(p.x-tap.x,p.y-tap.y)<p.r){score++;o[i]=mk()}else if(p.r<3)over=true}
+dot({x:p.x,y:p.y,r:Math.max(p.r,0)},g.k=="star"?"#ffe08a":g.k=="orb"&&p.r>=me.r?"#ff7aa8":"#a98bff")});
+tap=null;if(g.k!="tap")dot(me,"#fff");x.fillStyle="#fff";x.font="600 18px sans-serif";x.fillText("Счёт: "+score,12,26);
+if(over){x.fillText("Конец игры. Закройте и начните снова.",35,200);return}raf=requestAnimationFrame(f)})()}
+$("close").onclick=()=>$("dlg").close();$("dlg").onclose=()=>cancelAnimationFrame(raf);
+draw();
+</script></body></html>
